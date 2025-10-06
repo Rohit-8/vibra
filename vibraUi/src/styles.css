@@ -1,0 +1,341 @@
+:root {
+    /* Palette inspired by Instagram: soft neutrals + warm gradient accent */
+    --bg: #fafafa;
+    --page-bg: linear-gradient(180deg, #ffffff 0%, #fbf7ff 100%);
+    --card: #ffffff;
+    --muted: #6b6b6b;
+    --accent: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    --accent-solid: #ff6a88;
+    /* fallback solid color */
+    --muted-2: #9aa0a6;
+    --surface: #ffffff;
+    --shadow: 0 6px 22px rgba(18, 18, 18, 0.08);
+    --max-width: 1000px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    font-family: Inter, 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: var(--page-bg);
+    margin: 0;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 28px auto;
+    padding: 0 18px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand .logo {
+    font-family: 'Montserrat', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    background: var(--accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand .tagline {
+    color: var(--muted-2);
+    font-size: 12px;
+}
+
+.layout {
+    display: flex;
+    gap: 24px
+}
+
+.left {
+    flex: 1
+}
+
+.right {
+    width: 320px
+}
+
+.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(16, 16, 16, 0.04);
+}
+
+.profile-header {
+    padding: 20px;
+}
+
+.avatar.large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #eee, #ddd);
+    border: 4px solid white;
+    box-shadow: 0 8px 28px rgba(16, 16, 16, 0.08);
+    overflow: hidden;
+}
+
+.avatar-change {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.avatar-change .small-button {
+    background: var(--accent-solid);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.small-button:hover {
+    opacity: .95
+}
+
+/* Auth page styles */
+.auth-page {
+    min-height: calc(100vh - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+.auth-card {
+    width: 420px;
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 8px 36px rgba(20, 20, 20, 0.06);
+    padding: 28px;
+    text-align: center;
+}
+
+.auth-brand .logo {
+    font-weight: 800;
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+
+.auth-brand .auth-title {
+    color: var(--muted-2);
+    margin-bottom: 18px;
+}
+
+.auth-form {
+    text-align: left
+}
+
+.input-group {
+    margin-bottom: 12px;
+    display: block
+}
+
+.input-label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted-2);
+    margin-bottom: 6px
+}
+
+.input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+.input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0, 149, 246, 0.06)
+}
+
+.auth-footer {
+    margin-top: 12px;
+    color: var(--muted-2);
+    font-size: 14px
+}
+
+.button {
+    background: var(--accent-solid);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.button.danger {
+    background: #e53935
+}
+
+@media (max-width: 540px) {
+    .auth-card {
+        width: 100%;
+        padding: 20px
+    }
+
+    .container {
+        margin: 12px
+    }
+
+    .right {
+        display: none
+    }
+}
+
+.compose textarea {
+    width: 100%;
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    padding: 10px;
+    resize: vertical;
+    background: #fff;
+}
+
+.post {
+    display: flex;
+    gap: 14px;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #eee;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(16, 16, 16, 0.06);
+}
+
+.post-body {
+    flex: 1
+}
+
+.post-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px
+}
+
+.post-media img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 10px;
+    display: block;
+}
+
+.stories {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    align-items: center;
+}
+
+.story {
+    width: 84px;
+    text-align: center;
+}
+
+.story .thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 10%, #fff8, #fff0), #eee;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 6px 20px rgba(16, 16, 16, 0.06);
+    border: 3px solid transparent;
+}
+
+.story.has-image .thumb {
+    border-image: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5) 1;
+}
+
+.button {
+    background: var(--accent-solid);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+/* small helpers */
+.muted {
+    color: var(--muted-2);
+    font-size: 13px
+}
+
+.card h3 {
+    margin: 0 0 8px 0
+}
+
+.center {
+    text-align: center
+}
+
+/* Profile grid similar to Instagram */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.profile-tile {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.tile-media {
+    width: 100%;
+    padding-top: 100%;
+    /* 1:1 aspect */
+    background-size: cover;
+    background-position: center;
+}
+
+.tile-caption {
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #222;
+    min-height: 48px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
