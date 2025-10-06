@@ -1,4 +1,4 @@
-# Vibra local dev
+# Vibra - A social media platform focused on complete privacy
 
 Two folders:
 - `vibraCore` - Node.js backend
